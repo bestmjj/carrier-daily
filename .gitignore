@@ -1,0 +1,8 @@
+.env
+data/
+.venv/
+__pycache__/
+*.pyc
+*.log
+**/.unicom_ck.json
+**/unicom_token_cache.json

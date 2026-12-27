@@ -1,0 +1,14 @@
+.env
+data/
+.git/
+.gitignore
+.venv/
+.venv*/
+.tmp*/
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.unicom_ck.json
+**/unicom_token_cache.json
+tests/
+*.log

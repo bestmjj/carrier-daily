@@ -1,0 +1,22 @@
+services:
+  carrier-daily:
+    build: .
+    image: carrier-daily:latest
+    container_name: carrier-daily
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      TZ: Asia/Shanghai
+      CARRIER_DATA_DIR: /app/data
+      WEB_PORT: "8788"
+    ports:
+      # WEB_BIND 默认 0.0.0.0（局域网可访问）；只想本机访问可设 WEB_BIND=127.0.0.1
+      - "${WEB_BIND:-0.0.0.0}:8788:8788"
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
